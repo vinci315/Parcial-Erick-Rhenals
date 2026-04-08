@@ -15,39 +15,67 @@
 */
 
 #include<iostream>
-#include<conio.h>
 #include<string.h>
 
 using namespace std;
 
 char codificacionDecodificacion[] = {
-        ' ','A','E','I','O','U','a','e','i','o','u',
-        'B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z',
-        'b','c','d','f','g','h','j','k','l','m','n','p','q','r','s','t','v','w','x','y','z'
+    ' ','A','E','I','O','U','a','e','i','o','u',
+    'B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z',
+    'b','c','d','f','g','h','j','k','l','m','n','p','q','r','s','t','v','w','x','y','z'
 };
 
-// Función para cifrar un mensaje utilizando el cifrado César
-void cifrarMensaje(char* m, int desplazamiento,char* code) {
+int tamAlfabeto = sizeof(codificacionDecodificacion) / sizeof(char);
 
+void cifrarMensaje(char* m, int desplazamiento, char* code) {
+    char* ptrM = m; 
+    while (*ptrM != '\0') {
+        for (int i = 0; i < tamAlfabeto; i++) {
+            if (*ptrM == *(code + i)) {
+                
+                int nuevaPos = (i + desplazamiento) % tamAlfabeto;
+                *ptrM = *(code + nuevaPos);
+                break; 
+            }
+        }
+        ptrM++; 
+    }
 }
 
-// Función para descifrar un mensaje utilizando el cifrado César
+
 void descifrarMensaje(char* m, int desplazamiento, char* code) {
-
-
+    char* ptrM = m;
+    while (*ptrM != '\0') {
+        for (int i = 0; i < tamAlfabeto; i++) {
+            if (*ptrM == *(code + i)) {
+               
+                int nuevaPos = (i - desplazamiento) % tamAlfabeto;
+                
+                if (nuevaPos < 0) nuevaPos += tamAlfabeto;
+                
+                *ptrM = *(code + nuevaPos);
+                break;
+            }
+        }
+        ptrM++;
+    }
 }
 
 int main() {
     char mensaje[100];
-    int d = 0;
-    cout << "Digite mensaje a cifrar: ";
+    int d;
+    cout<<"Ingrese el desplazamiento: "<<endl;
+    cin>>d;
+
+    cout << "Digite mensaje a cifrar (ej: HolaComoEstas): ";
     cin >> mensaje;
-    cout << "Digite desplazamiento: ";
-    cin >> d;
-    cifrarMensaje(mensaje, d,codificacionDecodificacion);
-    cout <<endl << "Digite mensaje descifrar: ";
-    cin >> mensaje;
+
+    cifrarMensaje(mensaje, d, codificacionDecodificacion);
+    cout << "Mensaje cifrado con desplazamiento "<< d << ":" << mensaje << endl;
+
     descifrarMensaje(mensaje, d, codificacionDecodificacion);
+    cout << "Mensaje descifrado (Original): " << mensaje << endl;
 
     return 0;
 }
+
